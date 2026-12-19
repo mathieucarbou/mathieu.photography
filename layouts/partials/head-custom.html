@@ -1,0 +1,17 @@
+<script>
+  (() => {
+    let mode = "system";
+    try {
+      const saved = localStorage.getItem("theme-mode");
+      if (["system", "light", "dark"].includes(saved)) mode = saved;
+    } catch (_) {}
+    const root = document.documentElement;
+    const apply = (value) => {
+      root.classList.remove("light", "dark");
+      if (value !== "system") root.classList.add(value);
+      root.dataset.themeMode = value;
+    };
+    apply(mode);
+    window.siteTheme = { mode, apply };
+  })();
+</script>

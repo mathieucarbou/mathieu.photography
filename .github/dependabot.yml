@@ -1,0 +1,14 @@
+# Go modules include the Hugo theme dependency. The Python build script uses
+# only the standard library, so there is no pip manifest to update.
+
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"

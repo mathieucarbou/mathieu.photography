@@ -1,0 +1,23 @@
+{{- $sets := index hugo.Data.articleImages .Page.Params.imageSet -}}
+{{- $images := index $sets (.Get "group") -}}
+{{- with $images -}}
+  {{- $wide := false -}}
+  {{- range . -}}
+    {{- if and .width .height (gt (div (float .width) (float .height)) 4.0) -}}
+      {{- $wide = true -}}
+    {{- end -}}
+  {{- end -}}
+<div class="article-photo-grid{{ if $wide }} article-photo-grid--wide{{ end }}" aria-label="{{ $.Get "label" | default "Photographs from this test" }}">
+  {{- range $item := . -}}
+    {{- $image := $.Page.Resources.Get $item.file -}}
+    {{- with $image -}}
+      <figure class="article-photo">
+        <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">
+          <img src="{{ .RelPermalink }}" alt="{{ $item.caption }}" width="{{ $item.width }}" height="{{ $item.height }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption><a href="{{ .RelPermalink }}">{{ $item.caption }}</a></figcaption>
+      </figure>
+    {{- end -}}
+  {{- end -}}
+</div>
+{{- end -}}

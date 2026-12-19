@@ -1,1 +1,14 @@
+__pycache__/
 .DS_Store
+.env
+*.py[cod]
+/.github/.playwright-cli/
+/.github/.playwright-mcp/
+/build/
+/content/photos/
+/data/r2/
+/hugo_build.lock
+/output/playwright/
+/public/
+/resources/
+/site/

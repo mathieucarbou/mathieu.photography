@@ -1,0 +1,83 @@
+name: Build and publish website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/website.yml'
+      - 'content/**'
+      - 'data/**'
+      - 'layouts/**'
+      - 'assets/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'scripts/**'
+      - 'static/**'
+      - 'hugo.toml'
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.172.3'
+          extended: true
+
+      - name: Build site
+        env:
+          SITE_IMG_COLLECTIONS_URL: ${{ vars.SITE_IMG_COLLECTIONS_URL }}
+          SITE_IMG_BASE_URL: ${{ vars.SITE_IMG_BASE_URL }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_CNAME: ${{ vars.SITE_CNAME }}
+        run: >-
+          python3 scripts/build.py
+          --catalog-url "$SITE_IMG_COLLECTIONS_URL"
+          --image-base-url "$SITE_IMG_BASE_URL"
+          --base-url "${SITE_URL%/}/"
+          --cname "$SITE_CNAME"
+          --destination "${RUNNER_TEMP}/site"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

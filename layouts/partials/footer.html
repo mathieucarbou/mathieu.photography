@@ -1,0 +1,16 @@
+<footer>
+  {{ partialCached "social-icons.html" . }}
+  <section>
+    {{ .Site.Copyright }}
+    {{ range .Site.Menus.footer }}
+      <a {{ with .Params.rel -}}rel="{{ . }}"{{ end -}} href="{{ .URL }}">
+        {{ .Name }}
+      </a>
+    {{ end }}
+  </section>
+</footer>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 20V4m0 0L5.5 10.5M12 4l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+{{ $backToTopScript := resources.Get "js/back-to-top.js" | minify | fingerprint }}
+<script src="{{ $backToTopScript.RelPermalink }}" defer></script>

@@ -1,0 +1,33 @@
+<header>
+  <div class="header-actions">
+    {{ if site.Menus.main }}
+      <button class="btn btn-square menu-button" id="menu-toggle" aria-expanded="false" type="button" title="{{ T "menu" }}">
+        <svg class="icon-menu" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path clip-rule="evenodd" fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z"></path>
+        </svg>
+        <svg class="icon-close hidden" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path clip-rule="evenodd" fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 0 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 6.53a.75.75 0 0 1 0-1.06Z"></path>
+        </svg>
+      </button>
+    {{ end }}
+  </div>
+  {{ $photosURL := printf "%sphotos/" .Site.Home.RelPermalink }}
+  <div class="header-brand-group">
+    <a class="header-brand" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+    <a class="header-explore" href="{{ $photosURL }}">Explore all galleries <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="header-tools">
+    <button class="btn btn-square search-toggle" id="search-toggle" type="button" aria-label="Search collections and galleries" title="Search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="btn btn-square theme-toggle" id="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+      <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+{{ $themeScript := resources.Get "js/theme-toggle.js" | minify | fingerprint }}
+{{ $searchScript := resources.Get "js/search.js" | minify | fingerprint }}
+<script src="{{ $themeScript.RelPermalink }}" defer></script>
+<script src="{{ $searchScript.RelPermalink }}" defer></script>
+{{ partial "menu.html" . }}
+{{ partial "search.html" . }}

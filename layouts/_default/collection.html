@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $data := index hugo.Data.generated.collections .Params.dataKey }}
+{{ partial "title.html" . }}
+{{ if eq .Params.dataKey "index" }}
+  {{ range $collection := $data.children }}
+    {{ if eq $collection.type "collectionSet" }}
+      {{ $items := where $collection.children "photoCount" "gt" 0 }}
+      {{ with $items }}
+        <section class="gallery-group">
+          <h2><a href="{{ $collection.url | relURL }}">{{ $collection.title }}</a></h2>
+          <section class="galleries">
+            {{ range . }}
+              {{ partial "catalog-card.html" . }}
+            {{ end }}
+          </section>
+        </section>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ $items := where $data.children "photoCount" "gt" 0 }}
+  <section class="galleries">
+    {{ range $items }}
+      {{ partial "catalog-card.html" . }}
+    {{ end }}
+  </section>
+{{ end }}
+{{ end }}

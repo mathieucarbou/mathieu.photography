@@ -1,0 +1,11 @@
+{{ $catalog := index hugo.Data.generated.collections "index" }}
+<dialog class="site-search" id="site-search" data-base-url="{{ .Site.Home.RelPermalink }}" aria-labelledby="site-search-label">
+  <form method="dialog" class="site-search-form">
+    <label id="site-search-label" for="site-search-input">Search collections and galleries</label>
+    <input id="site-search-input" type="search" autocomplete="off" placeholder="Search names…">
+    <button type="submit" class="btn btn-square" aria-label="Close search">×</button>
+  </form>
+  <p class="site-search-hint" id="site-search-hint">Type a collection, folder or gallery name.</p>
+  <ul id="site-search-results" class="site-search-results"></ul>
+  <script type="application/json" id="site-search-index">{{ $catalog.searchIndex | jsonify }}</script>
+</dialog>

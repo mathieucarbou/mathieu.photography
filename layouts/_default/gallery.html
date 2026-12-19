@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $data := index hugo.Data.generated.collections .Params.dataKey }}
+{{ partial "title.html" (dict "Title" .Title "Params" (dict "Description" (printf "%d photographs" (len $data.photos)))) }}
+<section class="gallery">
+  <div id="gallery" style="visibility:hidden;height:1px;overflow:hidden">
+    {{ range $photo := $data.photos }}
+      {{ $download := $photo.download | default $photo.image }}
+      {{ if and $photo.image (eq $photo.mediaType "video") }}
+        <a class="gallery-item" href="{{ $download }}" download="{{ $photo.downloadName | default $photo.title }}" data-pswp-src="{{ $photo.image }}" data-pswp-width="{{ $photo.width | default 1600 }}" data-pswp-height="{{ $photo.height | default 900 }}" data-pswp-target="{{ $photo.id | urlize }}" title="{{ $photo.title }}">
+          <figure style="aspect-ratio:{{ $photo.width | default 3 }} / {{ $photo.height | default 2 }}">
+            <video class="lazyload" data-poster="{{ $photo.thumbnail }}" width="{{ $photo.width | default 3 }}" height="{{ $photo.height | default 2 }}" muted playsinline preload="none" aria-label="{{ $photo.title }}"><source src="{{ $photo.image }}"></video>
+          </figure>
+          <div class="pswp-caption-content">{{ $photo.title }}{{ with $photo.description }}<br>{{ . }}{{ end }}</div>
+        </a>
+      {{ else if $photo.image }}
+        {{ $width := $photo.width | default 3 }}
+        {{ $height := $photo.height | default 2 }}
+        <a class="gallery-item" href="{{ $download }}" download="{{ $photo.downloadName | default $photo.title }}" data-pswp-src="{{ $photo.image }}" data-pswp-width="{{ $width }}" data-pswp-height="{{ $height }}" data-pswp-target="{{ $photo.id | urlize }}" title="{{ $photo.title }}" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio:{{ $width }} / {{ $height }}">
+          <figure style="aspect-ratio:{{ $width }} / {{ $height }}">
+            <img class="lazyload" width="{{ $width }}" height="{{ $height }}" data-src="{{ $photo.thumbnail | default $photo.image }}" alt="{{ $photo.title }}">
+          </figure>
+          <meta itemprop="contentUrl" content="{{ $photo.image }}">
+          <div class="pswp-caption-content">{{ $photo.title }}{{ with $photo.description }}<br>{{ . }}{{ end }}</div>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ with .Content }}<section class="prose">{{ . }}</section>{{ end }}
+{{ end }}

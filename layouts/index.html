@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $catalog := index hugo.Data.generated.collections "index" }}
+{{ with $catalog.recentPhotos }}
+  <section class="home-feature">
+    <div class="home-slideshow" data-home-slideshow aria-label="Recent photographs">
+      {{ range $index, $photo := . }}
+        {{ $small := $photo.thumbnail | default $photo.image }}
+        {{ $smallWidth := $photo.thumbnailWidth | default 640 }}
+        {{ $large := $photo.image | default $small }}
+        {{ $largeWidth := $photo.imageWidth | default $smallWidth }}
+        {{ if eq $index 0 }}
+          <a class="home-slide-link is-active" href="{{ $photo.url | relURL }}" aria-label="Open gallery: {{ $photo.title }}">
+            <img class="home-slide" src="{{ $small }}" data-src-small="{{ $small }}" data-small-width="{{ $smallWidth }}" data-src-large="{{ $large }}" data-large-width="{{ $largeWidth }}" alt="{{ $photo.title }}" fetchpriority="high">
+          </a>
+        {{ else }}
+          <a class="home-slide-link" href="{{ $photo.url | relURL }}" aria-label="Open gallery: {{ $photo.title }}">
+            <img class="home-slide" data-src-small="{{ $small }}" data-small-width="{{ $smallWidth }}" data-src-large="{{ $large }}" data-large-width="{{ $largeWidth }}" alt="{{ $photo.title }}">
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+  {{ $slideshowScript := resources.Get "js/home-slideshow.js" | minify | fingerprint }}
+  <script src="{{ $slideshowScript.RelPermalink }}" defer></script>
+{{ end }}
+
+<section class="home-collections">
+  <hgroup>
+    <h1>{{ hugo.Data.home.sectionTitle | default "Browse photographs" }}</h1>
+    <p>{{ hugo.Data.home.intro | default site.Params.description }}</p>
+  </hgroup>
+  <section class="galleries">
+    {{ range $catalog.recentGalleries }}
+      {{ partial "catalog-card.html" . }}
+    {{ end }}
+  </section>
+</section>
+{{ end }}

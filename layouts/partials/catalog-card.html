@@ -1,0 +1,14 @@
+<a class="card" href="{{ .url }}" title="{{ .title }}">
+  {{ $width := .coverWidth | default 3 }}
+  {{ $height := .coverHeight | default 2 }}
+  <figure style="aspect-ratio:{{ $width }} / {{ $height }}">
+    {{ with .cover }}
+      <img class="lazyload" width="{{ $width }}" height="{{ $height }}" data-src="{{ . }}" alt="{{ $.title }}">
+    {{ else }}
+      <div class="card-placeholder" aria-hidden="true">No photos</div>
+    {{ end }}
+  </figure>
+  <div>
+    <h2>{{ .title }}</h2>
+  </div>
+</a>

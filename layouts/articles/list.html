@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "title.html" . }}
+<section class="article-index">
+  {{ range .Pages.ByDate.Reverse }}
+    <a class="article-card" href="{{ .RelPermalink }}">
+      <span class="article-card-date">{{ .Date.Format "2006" }}</span>
+      <span class="article-card-title">{{ .Title }}</span>
+      {{ with .Summary }}<span class="article-card-summary">{{ . }}</span>{{ end }}
+    </a>
+  {{ end }}
+</section>
+{{ end }}

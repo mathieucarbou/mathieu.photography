@@ -1,0 +1,1290 @@
+{
+  "ir-neutral-density-filters": {
+    "gallery-16": [
+      {
+        "file": "images/formatt-hitech-firecrest-nd--visible-light-d810-stock-camera--d810-stock-no-filter.jpg",
+        "caption": "D810 Stock - No Filter",
+        "width": 855,
+        "height": 1200
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-nd--visible-light-d810-stock-camera--d810-stock-firecrest-16-stop-52s.jpg",
+        "caption": "D810 Stock + Firecrest 16-stop (52s)",
+        "width": 855,
+        "height": 1200
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-nd--visible-light-d810-stock-camera--color-distances.png",
+        "caption": "Color distances",
+        "width": 854,
+        "height": 1200
+      }
+    ],
+    "gallery-17": [
+      {
+        "file": "images/formatt-hitech-firecrest-nd--infrared-light-d750-full-spectrum-720nm-ir-filter--d750-720nm.jpg",
+        "caption": "D750 + 720nm",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-nd--infrared-light-d750-full-spectrum-720nm-ir-filter--d750-720nm-firecrest-16-stop.jpg",
+        "caption": "D750 + 720nm + Firecrest 16 stop",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-nd--infrared-light-d750-full-spectrum-720nm-ir-filter--d750-720nm-firecrest-16-stop.png",
+        "caption": "D750 + 720nm + Firecrest 16 stop",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-25": [
+      {
+        "file": "images/haida--nanopro-3-stop--d810-no-filter-base.jpg",
+        "caption": "D810 - No Filter (base)",
+        "width": 1024,
+        "height": 637
+      },
+      {
+        "file": "images/haida--nanopro-3-stop--d810-nanopro-3-stop-40s.jpg",
+        "caption": "D810 + NanoPro 3-stop (40s)",
+        "width": 1024,
+        "height": 637
+      },
+      {
+        "file": "images/haida--nanopro-3-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1023,
+        "height": 637
+      }
+    ],
+    "gallery-26": [
+      {
+        "file": "images/haida--10-stop--d810-no-filter-base.jpg",
+        "caption": "D810 - No Filter (base)",
+        "width": 1024,
+        "height": 637
+      },
+      {
+        "file": "images/haida--10-stop--d810-10-stop-79s.jpg",
+        "caption": "D810 + 10-stop (79s)",
+        "width": 1024,
+        "height": 637
+      },
+      {
+        "file": "images/haida--10-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1023,
+        "height": 637
+      }
+    ],
+    "gallery-27": [
+      {
+        "file": "images/haida--nanopro-15-stop--d810-no-filter-base.jpg",
+        "caption": "D810 - No Filter (base)",
+        "width": 1023,
+        "height": 693
+      },
+      {
+        "file": "images/haida--nanopro-15-stop--d810-nanopro-15-stop-164s-2-3-ev.jpg",
+        "caption": "D810 + NanoPro 15-stop (164s) -2/3 EV",
+        "width": 1023,
+        "height": 693
+      },
+      {
+        "file": "images/haida--nanopro-15-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1023,
+        "height": 693
+      }
+    ],
+    "gallery-35": [
+      {
+        "file": "images/nisi-nano-ir--d810-reference.jpg",
+        "caption": "D810",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--6-stop--d810-nisi-irnd-6-stop-49s.jpg",
+        "caption": "D810 + NiSi IRND 6 stop (49s)",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--6-stop--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 684
+      }
+    ],
+    "gallery-36": [
+      {
+        "file": "images/nisi-nano-ir--d810-reference.jpg",
+        "caption": "D810",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--10-stop--d810-nisi-irnd-10-stop-63s.jpg",
+        "caption": "D810 + NiSi IRND 10 stop (63s)",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--10-stop--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 684
+      }
+    ],
+    "gallery-37": [
+      {
+        "file": "images/nisi-nano-ir--15-stop--d810-f-1-4.jpg",
+        "caption": "D810 (f/1.4)",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--15-stop--d810-f-1-4-nisi-irnd-15-stop-105s-1ev.jpg",
+        "caption": "D810 (f/1.4) + NiSi IRND 15 stop (105s): -1EV",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--15-stop--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 684
+      }
+    ],
+    "gallery-38": [
+      {
+        "file": "images/nisi-nano-ir--d750-720nm-reference.jpg",
+        "caption": "D750 720nm",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--6-stop-720nm-filter--d750-720nm-nisi-irnd-6-stop-8s.jpg",
+        "caption": "D750 720nm + NiSi IRND 6 stop (8s)",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--6-stop-720nm-filter--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 684
+      }
+    ],
+    "gallery-39": [
+      {
+        "file": "images/nisi-nano-ir--d750-720nm-reference.jpg",
+        "caption": "D750 720nm",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--10-stop-720nm-filter--d750-720nm-nisi-irnd-10-stop-64s.jpg",
+        "caption": "D750 720nm + NiSi IRND 10 stop (64s)",
+        "width": 1023,
+        "height": 683
+      },
+      {
+        "file": "images/nisi-nano-ir--10-stop-720nm-filter--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 684
+      }
+    ],
+    "gallery-40": [
+      {
+        "file": "images/nisi-nano-ir--15-stop-720nm-filter--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/nisi-nano-ir--15-stop-720nm-filter--d750-720nm-nisi-irnd-15-stop-66s-1-3ev.jpg",
+        "caption": "D750 720nm + NiSi IRND 15 stop (66s): -1.3EV",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/nisi-nano-ir--15-stop-720nm-filter--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-41": [
+      {
+        "file": "images/nisi-nano-ir--d750-830nm-reference.jpg",
+        "caption": "D750 830nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/nisi-nano-ir--6-stop-830nm-filter--d750-830nm-nisi-irnd-6-stop-32s.jpg",
+        "caption": "D750 830nm + NiSi IRND 6 stop (32s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/nisi-nano-ir--6-stop-830nm-filter--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-42": [
+      {
+        "file": "images/nisi-nano-ir--d750-830nm-reference.jpg",
+        "caption": "D750 830nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/nisi-nano-ir--10-stop-830nm-filter--d750-830nm-nisi-irnd-10-stop-64s.jpg",
+        "caption": "D750 830nm + NiSi IRND 10 stop (64s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/nisi-nano-ir--10-stop-830nm-filter--color-diff.png",
+        "caption": "Color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-50": [
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-16-stop--d810-iso400.jpg",
+        "caption": "D810 ISO400",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-16-stop--firecrest-ultra-16-stop-102s.jpg",
+        "caption": "Firecrest Ultra 16 stop (102s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-16-stop--firecrest-ultra-16-stop-color-diff.png",
+        "caption": "Firecrest Ultra 16 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-51": [
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-20-stop--d810-iso640.jpg",
+        "caption": "D810 ISO640",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-20-stop--firecrest-ultra-20-stop-523s.jpg",
+        "caption": "Firecrest Ultra 20 stop (523s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-20-stop--firecrest-ultra-20-stop-color-diff.png",
+        "caption": "Firecrest Ultra 20 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-52": [
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-16-stop-720nm-filter--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-16-stop-720nm-filter--firecrest-ultra-16-stop-131s.jpg",
+        "caption": "Firecrest Ultra 16 stop (131s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-16-stop-720nm-filter--firecrest-ultra-16-stop-color-distance.png",
+        "caption": "Firecrest Ultra 16 stop color distance",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-53": [
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-20-stop-720nm-filter--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-20-stop-720nm-filter--firecrest-ultra-20-stop-523s.jpg",
+        "caption": "Firecrest Ultra 20 stop (523s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/formatt-hitech-firecrest-ultra--ultra-20-stop-720nm-filter--firecrest-ultra-20-stop-color-distance.png",
+        "caption": "Firecrest Ultra 20 stop color distance",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-62": [
+      {
+        "file": "images/breakthrough-x4--d810-reference.jpg",
+        "caption": "D810 reference",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-3-stop--x4-3-stop-2s.jpg",
+        "caption": "X4 3 stop (2s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-3-stop--x4-3-stop-color-diff.png",
+        "caption": "X4 3 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-63": [
+      {
+        "file": "images/breakthrough-x4--d810-reference.jpg",
+        "caption": "D810 reference",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-6-stop--x4-6-stop-15s.jpg",
+        "caption": "X4 6 stop (15s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-6-stop--x4-6-stop-color-diff.png",
+        "caption": "X4 6 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-64": [
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-82mm--d810-reference.jpg",
+        "caption": "D810 reference",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-82mm--x4-10-stop-68s-0-3-ev.jpg",
+        "caption": "X4 10 stop (68s): -0.3 EV",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-82mm--x4-10-stop-color-diff.png",
+        "caption": "X4 10 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-65": [
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-58mm--x100v-no-filter.jpg",
+        "caption": "X100V - No Filter",
+        "width": 1023,
+        "height": 745
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-58mm--x100v-x4-10-stop-58mm.jpg",
+        "caption": "X100V - X4 10-stop 58mm",
+        "width": 1023,
+        "height": 745
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-58mm--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1023,
+        "height": 745
+      }
+    ],
+    "gallery-66": [
+      {
+        "file": "images/breakthrough-photography-x4--x4-15-stop--d810-reference.jpg",
+        "caption": "D810 reference",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-15-stop--x4-15-stop-v1-103s-0-6ev.jpg",
+        "caption": "X4 15 stop V1 (103s): -0.6EV",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-15-stop--x4-15-stop-v1-color-diff.png",
+        "caption": "X4 15 stop V1 color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-67": [
+      {
+        "file": "images/breakthrough-x4--d750-720nm-reference.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-3-stop-720nm-filter--d750-720nm-x4-3-stop-0-35ev.jpg",
+        "caption": "D750 720nm - X4 3 stop: -0.35EV",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-3-stop-720nm-filter--x4-3-stop-color-diff.png",
+        "caption": "X4 3 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-68": [
+      {
+        "file": "images/breakthrough-x4--d750-720nm-reference.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-6-stop-720nm-filter--d750-720nm-x4-6-stop-0-75ev.jpg",
+        "caption": "D750 720nm - X4 6 stop: -0.75EV",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-6-stop-720nm-filter--x4-6-stop-color-diff.png",
+        "caption": "X4 6 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-69": [
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-720nm-filter--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-720nm-filter--d750-720nm-x4-10-stop-41s.jpg",
+        "caption": "D750 720nm - X4 10 stop (41s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-10-stop-720nm-filter--x4-10-stop-color-diff.png",
+        "caption": "X4 10 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-70": [
+      {
+        "file": "images/breakthrough-photography-x4--x4-15-stop-720nm-filter--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-15-stop-720nm-filter--d750-720nm-x4-15-stop-66s.jpg",
+        "caption": "D750 720nm - X4 15 stop (66s)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/breakthrough-photography-x4--x4-15-stop-720nm-filter--x4-15-stop-color-diff.png",
+        "caption": "X4 15 stop color diff",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-78": [
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--transmission-curves.jpg",
+        "caption": "Transmission curves",
+        "width": 1600,
+        "height": 763
+      }
+    ],
+    "gallery-79": [
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--3-stop--no-filter-fuji-x100v.jpg",
+        "caption": "No filter (Fuji X100V)",
+        "width": 995,
+        "height": 768
+      },
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--3-stop--bw-3-stop-17s.jpg",
+        "caption": "BW 3 stop (17s)",
+        "width": 995,
+        "height": 768
+      },
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--3-stop--bw-3-stop-color-distance.png",
+        "caption": "BW 3 stop color distance",
+        "width": 995,
+        "height": 768
+      }
+    ],
+    "gallery-80": [
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--6-stop--no-filter-fuji-x100v.jpg",
+        "caption": "No filter (Fuji X100V)",
+        "width": 1024,
+        "height": 742
+      },
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--6-stop--bw-6-stop-50s.jpg",
+        "caption": "BW 6 stop (50s)",
+        "width": 1024,
+        "height": 742
+      },
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--6-stop--bw-6-stop-color-distance.png",
+        "caption": "BW 6 stop color distance",
+        "width": 1024,
+        "height": 742
+      }
+    ],
+    "gallery-81": [
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--10-stop--no-filter-fuji-x100v.jpg",
+        "caption": "No filter (Fuji X100V)",
+        "width": 1024,
+        "height": 740
+      },
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--10-stop--bw-10-stop-80s.jpg",
+        "caption": "BW 10 stop (80s)",
+        "width": 1024,
+        "height": 740
+      },
+      {
+        "file": "images/b-w-xs-pro-mrc-nano-803--10-stop--bw-10-stop-color-distance.png",
+        "caption": "BW 10 stop color distance",
+        "width": 1024,
+        "height": 740
+      }
+    ],
+    "gallery-89": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--5-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 600,
+        "height": 445
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--5-stop--5-stop-v2-42s.jpg",
+        "caption": "5-stop v2 (42s)",
+        "width": 600,
+        "height": 445
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--5-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 600,
+        "height": 445
+      }
+    ],
+    "gallery-90": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--10-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 600,
+        "height": 445
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--10-stop--10-stop-v2-68s.jpg",
+        "caption": "10-stop v2 (68s)",
+        "width": 600,
+        "height": 445
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--10-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 600,
+        "height": 445
+      }
+    ],
+    "gallery-91": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--15-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 600,
+        "height": 445
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--15-stop--15-stop-v2-164s.jpg",
+        "caption": "15-stop v2 (164s)",
+        "width": 600,
+        "height": 445
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--15-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 600,
+        "height": 445
+      }
+    ],
+    "gallery-92": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--20-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 1024,
+        "height": 745
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--20-stop--20-stop-v2-7min-21-stop-2-3ev.jpg",
+        "caption": "20-stop v2 (7min / 21-stop) +2/3EV",
+        "width": 1024,
+        "height": 745
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--20-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1024,
+        "height": 745
+      }
+    ],
+    "gallery-93": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-5-stop--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 736
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-5-stop--5-stop-4s.jpg",
+        "caption": "5-stop (4s)",
+        "width": 1024,
+        "height": 736
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-5-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1024,
+        "height": 736
+      }
+    ],
+    "gallery-94": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-10-stop--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 1024,
+        "height": 736
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-10-stop--10-stop-68s.jpg",
+        "caption": "10-stop (68s)",
+        "width": 1024,
+        "height": 736
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-10-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1024,
+        "height": 736
+      }
+    ],
+    "gallery-95": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-15-stop--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-15-stop--15-stop-66s.jpg",
+        "caption": "15-stop (66s)",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-15-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 362,
+        "height": 600
+      }
+    ],
+    "gallery-96": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-20-stop--d750-720nm.jpg",
+        "caption": "D750 720nm",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-20-stop--20-stop-262s.jpg",
+        "caption": "20-stop (262s)",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-720nm-20-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 362,
+        "height": 600
+      }
+    ],
+    "gallery-97": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-5-stop--d750-850nm.jpg",
+        "caption": "D750 850nm",
+        "width": 1024,
+        "height": 749
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-5-stop--5-stop-10s.jpg",
+        "caption": "5-stop (10s)",
+        "width": 1024,
+        "height": 749
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-5-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1024,
+        "height": 749
+      }
+    ],
+    "gallery-98": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-10-stop--d750-850nm.jpg",
+        "caption": "D750 850nm",
+        "width": 1024,
+        "height": 749
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-10-stop--10-stop-68s.jpg",
+        "caption": "10-stop (68s)",
+        "width": 1024,
+        "height": 749
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-10-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 1024,
+        "height": 749
+      }
+    ],
+    "gallery-99": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-15-stop--d750-850nm.jpg",
+        "caption": "D750 850nm",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-15-stop--15-stop-66s.jpg",
+        "caption": "15-stop (66s)",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-15-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 362,
+        "height": 600
+      }
+    ],
+    "gallery-100": [
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-20-stop--d750-850nm.jpg",
+        "caption": "D750 850nm",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-20-stop--20-stop-262s.jpg",
+        "caption": "20-stop (262s)",
+        "width": 362,
+        "height": 600
+      },
+      {
+        "file": "images/kolari-vision-kolari-pro-nd--ir-850nm-20-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 362,
+        "height": 600
+      }
+    ],
+    "gallery-108": [
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--stc-ir-cut-nd-16-4-stop.jpg",
+        "caption": "STC IR-CUT ND 16 (4-stop)",
+        "width": 1024,
+        "height": 700
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--stc-ir-cut-nd-64-6-stop.jpg",
+        "caption": "STC IR-CUT ND 64 (6-stop)",
+        "width": 1024,
+        "height": 700
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--stc-ir-cut-nd-1000-10-stop.jpg",
+        "caption": "STC IR-CUT ND 1000 (10-stop)",
+        "width": 1024,
+        "height": 700
+      }
+    ],
+    "gallery-109": [
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--4-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 800,
+        "height": 593
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--4-stop--stc-4-stop-40s-2-3ev.jpg",
+        "caption": "STC 4-stop (40s) -2/3EV",
+        "width": 800,
+        "height": 593
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--4-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 800,
+        "height": 593
+      }
+    ],
+    "gallery-110": [
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--6-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 800,
+        "height": 593
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--6-stop--stc-6-stop-83s-2-3ev.jpg",
+        "caption": "STC 6-stop (83s) -2/3EV",
+        "width": 800,
+        "height": 593
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--6-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 800,
+        "height": 593
+      }
+    ],
+    "gallery-111": [
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--10-stop--d810-no-filter.jpg",
+        "caption": "D810 - No Filter",
+        "width": 800,
+        "height": 593
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--10-stop--stc-10-stop-102s.jpg",
+        "caption": "STC 10-stop (102s)",
+        "width": 800,
+        "height": 593
+      },
+      {
+        "file": "images/stc-optics-clip-ir-cut-nd--10-stop--color-distance.jpg",
+        "caption": "Color distance",
+        "width": 800,
+        "height": 593
+      }
+    ]
+  },
+  "nikon-d750-and-internal-shutter-monitoring-ir-led": {
+    "gallery-5": [
+      {
+        "file": "images/life-pixel-warning-d750-long-exposures-astrophotography.png",
+        "caption": "Screen Shot 2020-12-03 at 18 43 51",
+        "width": 1280,
+        "height": 113
+      },
+      {
+        "file": "images/life-pixel-warning-nikon-ir-shutter-monitor.png",
+        "caption": "Screen Shot 2020-12-03 at 18 44 04",
+        "width": 2048,
+        "height": 165
+      },
+      {
+        "file": "images/kolari-vision-warning-nikon-ir-shutter-monitor.png",
+        "caption": "Screen Shot 2020-12-03 at 18 50 03",
+        "width": 2048,
+        "height": 173
+      }
+    ],
+    "gallery-7": [
+      {
+        "file": "images/d750-dark-frame-purple-glow-from-internal-ir-led.jpg",
+        "caption": "PXL_20201203_172507222",
+        "width": 600,
+        "height": 450
+      }
+    ],
+    "gallery-11": [
+      {
+        "file": "images/output-30-seconds-single-frame-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=30, RM=S, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-single-frame-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=S, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-single-frame-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=30, RM=S, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-single-frame-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=S, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-quiet-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=30, RM=Q, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-quiet-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=Q, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-quiet-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=30 ,RM=Q, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-quiet-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=Q, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-self-timer-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=30 ,RM=T, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-self-timer-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=30 ,RM=T, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-self-timer-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=30 ,RM=T, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-self-timer-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=T, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-mirror-up-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=30 ,RM=M, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-mirror-up-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=M, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-mirror-up-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=30, RM=M, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-30-seconds-mirror-up-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=30, RM=M, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-single-frame-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=B, RM=S, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-single-frame-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=S, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-single-frame-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=B, RM=S, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-single-frame-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=S, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-quiet-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=B, RM=Q, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-quiet-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=Q, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-quiet-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=B, RM=Q, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-quiet-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=Q, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-self-timer-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=B, RM=T, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-self-timer-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=T, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-self-timer-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=B, RM=T, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-self-timer-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=T, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-mirror-up-live-view-off-exposure-delay-off.jpg",
+        "caption": "S=B, RM=M, LV=OFF, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-mirror-up-live-view-off-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=M, LV=OFF, DM=1",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-mirror-up-live-view-on-exposure-delay-off.jpg",
+        "caption": "S=B, RM=M, LV=ON, DM=OFF",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/output-bulb-mirror-up-live-view-on-exposure-delay-1-second.jpg",
+        "caption": "S=B, RM=M, LV=ON, DM=1",
+        "width": 1024,
+        "height": 684
+      }
+    ],
+    "gallery-14": [
+      {
+        "file": "images/bulb-long-exposure-iso-100-2-min-plus-5ev.jpg",
+        "caption": "ISO 100, 2min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-100-3-min-plus-5ev.jpg",
+        "caption": "ISO 100, 3min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-100-4-min-plus-5ev.jpg",
+        "caption": "ISO 100, 4min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-200-2-min-plus-5ev.jpg",
+        "caption": "ISO 200, 2min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-200-3-min-plus-5ev.jpg",
+        "caption": "ISO 200, 3min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-200-4-min-plus-5ev.jpg",
+        "caption": "ISO 200, 4min (+5EV)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-400-2-min-plus-5ev.jpg",
+        "caption": "ISO 400, 2min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-400-3-min-plus-5ev.jpg",
+        "caption": "ISO 400, 3min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-400-4-min-plus-5ev.jpg",
+        "caption": "ISO 400, 4min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-800-2-min-plus-5ev.jpg",
+        "caption": "ISO 800, 2min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-800-3-min-plus-5ev.jpg",
+        "caption": "ISO 800, 3min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-800-4-min-plus-5ev.jpg",
+        "caption": "ISO 800, 4min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-1600-2-min-plus-5ev.jpg",
+        "caption": "ISO 1600, 2min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-1600-3-min-plus-5ev.jpg",
+        "caption": "ISO 1600, 3min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-1600-4-min-plus-5ev.jpg",
+        "caption": "ISO 1600, 4min (+5EV)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-3200-2-min-plus-5ev.jpg",
+        "caption": "ISO 3200, 2min (+5EV)",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-3200-3-min-plus-5ev.jpg",
+        "caption": "ISO 3200, 3min (+5EV)",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/bulb-long-exposure-iso-3200-4-min-plus-5ev.jpg",
+        "caption": "ISO 3200, 4min (+5EV)",
+        "width": 1024,
+        "height": 683
+      }
+    ],
+    "gallery-16": [
+      {
+        "file": "images/30-second-exposure-iso-100.jpg",
+        "caption": "ISO 100",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/30-second-exposure-iso-200.jpg",
+        "caption": "ISO 200",
+        "width": 1024,
+        "height": 684
+      },
+      {
+        "file": "images/30-second-exposure-iso-400.jpg",
+        "caption": "ISO 400",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/30-second-exposure-iso-800.jpg",
+        "caption": "ISO 800",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/30-second-exposure-iso-1600.jpg",
+        "caption": "ISO 1600",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/30-second-exposure-iso-3200.jpg",
+        "caption": "ISO 3200",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "images/30-second-exposure-iso-6400.jpg",
+        "caption": "ISO 6400",
+        "width": 1024,
+        "height": 683
+      }
+    ]
+  }
+}

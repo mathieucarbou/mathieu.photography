@@ -1,0 +1,29 @@
+{{ $currentPath := .currentPath }}
+{{ $depth := .depth | default 0 }}
+{{ range $node := .nodes }}
+  {{ if gt (int ($node.photoCount | default 0)) 0 }}
+    {{ $nodePath := strings.TrimSuffix "/" ($node.url | relURL) }}
+    {{ $nodeActive := or (eq $currentPath $nodePath) (strings.HasPrefix $currentPath (printf "%s/" $nodePath)) }}
+    {{ if and (eq $node.type "collectionSet") $node.children }}
+      {{ $childrenID := printf "menu-children-%s" ($nodePath | urlize) }}
+      <li class="site-menu-node site-menu-level-{{ $depth }}">
+        <div class="site-menu-folder-row">
+          <button class="site-menu-folder-toggle" type="button" data-menu-toggle="{{ $childrenID }}" aria-controls="{{ $childrenID }}" aria-expanded="{{ $nodeActive }}" aria-label="Toggle {{ $node.title }} items">
+            <svg class="site-menu-folder-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h6l1.5 1.8h7.5v8.2H2.5z"/><path d="M2.5 7.3V4.5h6l1.5 1.7"/></svg>
+          </button>
+          <a class="site-menu-folder-link" href="{{ $nodePath }}"{{ if eq $currentPath $nodePath }} aria-current="page"{{ end }}>{{ $node.title }}</a>
+        </div>
+        <ul class="site-menu-children" id="{{ $childrenID }}"{{ if not $nodeActive }} hidden{{ end }}>
+          {{ partial "menu-tree-items.html" (dict "nodes" $node.children "currentPath" $currentPath "depth" (add $depth 1)) }}
+        </ul>
+      </li>
+    {{ else }}
+      <li class="site-menu-node site-menu-level-{{ $depth }}">
+        <a class="site-menu-gallery-link" href="{{ $nodePath }}"{{ if eq $currentPath $nodePath }} aria-current="page"{{ end }}>
+          <svg class="site-menu-item-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><circle cx="7" cy="8" r="1.4"/><path d="m4 15 4.2-4 2.8 2.4 2-1.6L16 15"/></svg>
+          <span>{{ $node.title }}</span>
+        </a>
+      </li>
+    {{ end }}
+  {{ end }}
+{{ end }}
