@@ -307,7 +307,7 @@ def download_catalog(url: str, generated_content: Path, generated_data: Path, ba
                 "coverHeight": cover_height,
                 "photoCount": len(photos),
             }
-            activity_dates = [photo_update_datetime(photo) or photo_capture_datetime(photo) for photo in photos]
+            activity_dates = [photo_display_datetime(photo) for photo in photos]
             latest_activity = max((value for value in activity_dates if value), default=None)
             gallery_by_identity[identity] = {
                 "title": manifest.get("title") or node.get("name") or "Gallery",
@@ -380,7 +380,7 @@ def download_catalog(url: str, generated_content: Path, generated_data: Path, ba
         key=lambda photo: parse_datetime(photo["sortDate"])
             or datetime.min.replace(tzinfo=timezone.utc),
         reverse=True,
-    )[:20]
+    )[:30]
 
     def navigation_tree(nodes: list, parent_route: str = "/photos") -> list[dict]:
         items = []

@@ -5,7 +5,8 @@
   if (!menu || !header) return;
 
   const positionMenu = () => {
-    const top = Math.ceil(header.getBoundingClientRect().bottom + 8);
+    const anchor = menuButton || header;
+    const top = Math.ceil(anchor.getBoundingClientRect().bottom + 8);
     menu.style.setProperty("--site-menu-top", `${top}px`);
   };
 

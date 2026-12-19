@@ -1,12 +1,16 @@
 (() => {
   const slideshow = document.querySelector("[data-home-slideshow]");
-  if (!slideshow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!slideshow) return;
 
   const slides = Array.from(slideshow.querySelectorAll(".home-slide-link"));
   if (slides.length < 2) return;
 
-  let activeIndex = 0;
+  const previousButton = slideshow.querySelector(".slideshow-previous");
+  const nextButton = slideshow.querySelector(".slideshow-next");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains("is-active")));
   let timer;
+  let navigationId = 0;
 
   const prepareImage = (image) => {
     if (image.dataset.srcsetReady) return;
@@ -24,46 +28,56 @@
 
   const schedule = () => {
     window.clearTimeout(timer);
-    if (!document.hidden) timer = window.setTimeout(advance, 6500);
+    if (!reducedMotion && !document.hidden) timer = window.setTimeout(() => navigate(1, true), 6500);
   };
 
-  const advance = () => {
-    let attempts = 0;
-    let nextIndex;
-    do {
-      nextIndex = (activeIndex + 1 + attempts) % slides.length;
-      attempts += 1;
-    } while (attempts <= slides.length && slides[nextIndex].querySelector("img").dataset.failed === "true");
+  const findNextIndex = (direction) => {
+    for (let offset = 1; offset <= slides.length; offset += 1) {
+      const index = (activeIndex + direction * offset + slides.length) % slides.length;
+      if (slides[index].querySelector("img").dataset.failed !== "true") return index;
+    }
+    return activeIndex;
+  };
+
+  const navigate = (direction, automatic = false) => {
+    const nextIndex = findNextIndex(direction);
+    if (nextIndex === activeIndex) {
+      if (automatic) schedule();
+      return;
+    }
 
     const next = slides[nextIndex];
     const nextImage = next.querySelector("img");
+    const currentNavigationId = ++navigationId;
     prepareImage(nextImage);
 
     const activate = () => {
+      if (currentNavigationId !== navigationId) return;
       slides[activeIndex].classList.remove("is-active");
       next.classList.add("is-active");
       activeIndex = nextIndex;
-      schedule();
+      if (automatic) schedule();
+    };
+
+    const handleError = () => {
+      if (currentNavigationId !== navigationId) return;
+      nextImage.dataset.failed = "true";
+      navigate(direction, automatic);
     };
 
     if (nextImage.complete) {
       if (nextImage.naturalWidth > 0) activate();
-      else {
-        nextImage.dataset.failed = "true";
-        activeIndex = nextIndex;
-        schedule();
-      }
+      else handleError();
       return;
     }
 
     nextImage.addEventListener("load", activate, { once: true });
-    nextImage.addEventListener("error", () => {
-      nextImage.dataset.failed = "true";
-      activeIndex = nextIndex;
-      schedule();
-    }, { once: true });
+    nextImage.addEventListener("error", handleError, { once: true });
   };
 
+  previousButton?.addEventListener("click", () => navigate(-1));
+  nextButton?.addEventListener("click", () => navigate(1));
   document.addEventListener("visibilitychange", schedule);
+  prepareImage(slides[activeIndex].querySelector("img"));
   schedule();
 })();

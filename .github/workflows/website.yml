@@ -59,6 +59,18 @@ jobs:
           hugo-version: '0.172.3'
           extended: true
 
+      - name: Install Dart Sass
+        env:
+          DART_SASS_VERSION: 1.105.1
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
+            --output "${RUNNER_TEMP}/dart-sass.tar.gz"
+          mkdir -p "${RUNNER_TEMP}/dart-sass"
+          tar -xzf "${RUNNER_TEMP}/dart-sass.tar.gz" -C "${RUNNER_TEMP}/dart-sass"
+          echo "${RUNNER_TEMP}/dart-sass/dart-sass" >> "${GITHUB_PATH}"
+          "${RUNNER_TEMP}/dart-sass/dart-sass/sass" --embedded --version
+
       - name: Build site
         env:
           SITE_IMG_COLLECTIONS_URL: ${{ vars.SITE_IMG_COLLECTIONS_URL }}
