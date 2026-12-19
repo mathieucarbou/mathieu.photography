@@ -8,12 +8,13 @@
         {{ $smallWidth := $photo.thumbnailWidth | default 640 }}
         {{ $large := $photo.image | default $small }}
         {{ $largeWidth := $photo.imageWidth | default $smallWidth }}
+        {{ $galleryURL := partial "site-path.html" $photo.url }}
         {{ if eq $index 0 }}
-          <a class="home-slide-link is-active" href="{{ $photo.url | relURL }}" aria-label="Open gallery: {{ $photo.title }}">
+          <a class="home-slide-link is-active" href="{{ $galleryURL }}" aria-label="Open gallery: {{ $photo.title }}">
             <img class="home-slide" src="{{ $small }}" data-src-small="{{ $small }}" data-small-width="{{ $smallWidth }}" data-src-large="{{ $large }}" data-large-width="{{ $largeWidth }}" alt="{{ $photo.title }}" fetchpriority="high">
           </a>
         {{ else }}
-          <a class="home-slide-link" href="{{ $photo.url | relURL }}" aria-label="Open gallery: {{ $photo.title }}">
+          <a class="home-slide-link" href="{{ $galleryURL }}" aria-label="Open gallery: {{ $photo.title }}">
             <img class="home-slide" data-src-small="{{ $small }}" data-small-width="{{ $smallWidth }}" data-src-large="{{ $large }}" data-large-width="{{ $largeWidth }}" alt="{{ $photo.title }}">
           </a>
         {{ end }}

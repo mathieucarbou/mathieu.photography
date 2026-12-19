@@ -8,7 +8,7 @@
     </a></li>
     {{ range site.Menus.main }}
       {{ $menuURL := .URL }}
-      {{ if eq .Name "Articles" }}{{ $menuURL = "/Articles/" | relURL }}{{ end }}
+      {{ if eq .Name "Articles" }}{{ $menuURL = partial "site-path.html" "/Articles/" }}{{ end }}
       {{ $menuPath := strings.TrimSuffix "/" $menuURL }}
       <li><a href="{{ $menuURL }}"{{ if eq .Name "About" }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if or (eq $currentPath $menuPath) (and (eq .Name "Articles") (strings.HasPrefix $currentPath "/Articles/")) }} aria-current="page"{{ end }}>
         {{ if eq .Name "About" }}

@@ -24,7 +24,7 @@ Use the [Lightroom S3 Publisher](https://mathieu.carbou.me/lightroom-s3-publishe
 
 ## Photo catalog
 
-The build reads the nested `collections` tree, follows each gallery's `manifestKey` (or public `url`), and converts its `photos` and responsive `variants` into Hugo pages. Pass `--catalog-url` and `--image-base-url`, or set `SITE_IMG_COLLECTIONS_URL` and `SITE_IMG_BASE_URL`. `--base-url` / `SITE_URL` are optional local overrides; the GitHub workflow reads the deployed base URL from GitHub Pages. The build script has no site-specific URL defaults.
+The build reads the nested `collections` tree, follows each gallery's `manifestKey` (or public `url`), and converts its `photos` and responsive `variants` into Hugo pages. Object keys such as `Photos/...` are taken from the manifests with their case preserved; `SITE_IMG_BASE_URL` is the public origin and does not include that key prefix. The site's generated `/photos/...` routes are separate from object storage keys. Pass `--catalog-url` and `--image-base-url`, or set `SITE_IMG_COLLECTIONS_URL` and `SITE_IMG_BASE_URL`. `--base-url` / `SITE_URL` are optional local overrides; the GitHub workflow reads the deployed base URL from GitHub Pages. The build script has no site-specific URL defaults.
 
 The Lightroom plugin's `small` variant (640 px) is used for gallery tiles. The lightbox prefers the largest available rendition up to 4K and falls back to the original. The public object storage is read-only from the site; no storage credentials belong in this repository or build workflow.
 
@@ -36,6 +36,7 @@ The Lightroom plugin's `small` variant (640 px) is used for gallery tiles. The l
 - The About link opens in a new browser tab. The header's top-right controls appear in search, theme, display-size order. The display-size selector offers 25%, 50%, 100%, 150% and 200%, and remembers separate card and photo sizes in local storage.
 - `/photos/` shows every non-empty item directly below each top-level collection, grouped under that collection's heading. Folder pages also show only their immediate non-empty folders and galleries. Cards keep their image proportions, wrap at responsive widths and are centered on every row.
 - Gallery routes are generated as readable lowercase `/photos/...` paths from Lightroom collection hierarchy. They are intentionally independent of old SmugMug gallery URLs.
+- Internal links pass through the site path helper so they also work when GitHub Pages serves the site below a repository path.
 - Article pages retain their historical `/Articles/...` paths.
 
 ## Hosting

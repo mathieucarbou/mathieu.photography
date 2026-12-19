@@ -2,7 +2,7 @@
 {{ $depth := .depth | default 0 }}
 {{ range $node := .nodes }}
   {{ if gt (int ($node.photoCount | default 0)) 0 }}
-    {{ $nodePath := strings.TrimSuffix "/" ($node.url | relURL) }}
+    {{ $nodePath := strings.TrimSuffix "/" (partial "site-path.html" $node.url) }}
     {{ $nodeActive := or (eq $currentPath $nodePath) (strings.HasPrefix $currentPath (printf "%s/" $nodePath)) }}
     {{ if and (eq $node.type "collectionSet") $node.children }}
       {{ $childrenID := printf "menu-children-%s" ($nodePath | urlize) }}
