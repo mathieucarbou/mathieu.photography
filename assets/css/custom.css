@@ -154,6 +154,11 @@ section.galleries {
   gap: 1.5rem;
 }
 section.galleries > .card { flex: 0 1 var(--gallery-card-size, 16rem); width: min(var(--gallery-card-size, 16rem), 100%); max-width: var(--gallery-card-size, 16rem); }
+section.galleries > .card--square-landscape {
+  flex-basis: min(calc(var(--gallery-card-size, 16rem) * 1.5), 100%);
+  width: min(calc(var(--gallery-card-size, 16rem) * 1.5), 100%);
+  max-width: min(calc(var(--gallery-card-size, 16rem) * 1.5), 100%);
+}
 
 .card figure {
   position: relative;
@@ -225,6 +230,10 @@ body > main * {
 }
 
 .article-photo-grid.article-photo-grid--wide { grid-template-columns: minmax(0, 1fr); }
+.footer-social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 2rem; padding: 0 1.5rem; }
+.footer-social-links > .social-icons { display: contents; }
+.footer-social-links > a { display: inline-flex; align-items: center; justify-content: center; color: inherit; }
+.footer-social-links svg { width: 1.5rem; height: 1.5rem; }
 
 .article-photo { min-width: 0; margin: 0; }
 .article-photo a { display: block; overflow: hidden; background: var(--surface-2); }

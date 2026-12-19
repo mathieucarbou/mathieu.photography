@@ -1,7 +1,11 @@
 {{ $url := partial "site-path.html" .url }}
-<a class="card" href="{{ $url }}" title="{{ .title }}">
-  {{ $width := .coverWidth | default 3 }}
-  {{ $height := .coverHeight | default 2 }}
+{{ $width := .coverWidth | default 3 }}
+{{ $height := .coverHeight | default 2 }}
+{{ $cardClass := "card" }}
+{{ if and .cover (ge (float $width) (float $height)) }}
+  {{ $cardClass = "card card--square-landscape" }}
+{{ end }}
+<a class="{{ $cardClass }}" href="{{ $url }}" title="{{ .title }}">
   <figure style="aspect-ratio:{{ $width }} / {{ $height }}">
     {{ with .cover }}
       <img class="lazyload" width="{{ $width }}" height="{{ $height }}" data-src="{{ . }}" alt="{{ $.title }}">
