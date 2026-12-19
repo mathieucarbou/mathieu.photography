@@ -61,7 +61,10 @@ def photo_display_datetime(photo: dict) -> datetime | None:
 
 
 def get_json(url: str, *, missing_ok: bool = False) -> tuple[dict | None, dict[str, str]]:
-    request = urllib.request.Request(url, headers={"User-Agent": "static-site-builder/1.0"})
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "static-site-builder/1.0",
+        "Cache-Control": "no-cache",
+    })
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             return json.load(response), dict(response.headers.items())
@@ -117,22 +120,24 @@ def absolute_object_url(value: str | None, key: str | None, base_url: str) -> st
     return None
 
 
-def manifest_cache_version(headers: dict[str, str]) -> str | None:
+def manifest_cache_version(headers: dict[str, str], manifest: dict) -> str:
     """Use manifest validators to give its photo URLs a stable cache version."""
     last_modified = next((value for key, value in headers.items() if key.lower() == "last-modified"), "")
     etag = next((value for key, value in headers.items() if key.lower() == "etag"), "")
-    if not last_modified and not etag:
-        return None
 
     version_parts = []
     if last_modified:
         try:
             modified_at = parsedate_to_datetime(last_modified)
+            if modified_at.tzinfo is None:
+                modified_at = modified_at.replace(tzinfo=timezone.utc)
             version_parts.append(str(int(modified_at.timestamp())))
-        except (TypeError, ValueError, OverflowError):
+        except (TypeError, ValueError, OverflowError, OSError):
             version_parts.append(hashlib.sha1(last_modified.encode("utf-8")).hexdigest()[:10])
     if etag:
         version_parts.append(hashlib.sha1(etag.encode("utf-8")).hexdigest()[:8])
+    manifest_json = json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    version_parts.append(hashlib.sha256(manifest_json.encode("utf-8")).hexdigest()[:12])
     return "-".join(version_parts)
 
 
@@ -140,8 +145,12 @@ def add_cache_version(url: str | None, version: str | None) -> str | None:
     if not url or not version:
         return url
     parts = urllib.parse.urlsplit(url)
-    query = [(key, value) for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
-             if key != "d"]
+    existing_query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    signature_fields = {"awsaccesskeyid", "signature", "sig", "token", "access_token"}
+    if any(key.lower().startswith(("x-amz-", "x-goog-")) or key.lower() in signature_fields
+           for key, _ in existing_query):
+        return url
+    query = [(key, value) for key, value in existing_query if key != "d"]
     query.append(("d", version))
     return urllib.parse.urlunsplit((
         parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), parts.fragment
@@ -185,9 +194,8 @@ def prepare_photo(photo: dict, base_url: str, cache_version: str | None = None) 
     download_name = source_name
     if "." in source_name:
         source_name = source_name.rsplit(".", 1)[0]
-    variant_urls = [add_cache_version(variant["url"], cache_version) for variant in variants]
-    for variant, versioned_url in zip(variants, variant_urls):
-        variant["url"] = versioned_url
+    for variant in variants:
+        variant["url"] = add_cache_version(variant["url"], cache_version)
     return {
         "id": str(photo.get("id") or photo.get("key") or ""),
         "title": photo.get("title") or source_name,
@@ -327,7 +335,7 @@ def download_catalog(url: str, generated_content: Path, generated_data: Path, ba
                 print(f"Warning: no manifest for empty gallery '{node.get('name') or route}' ({manifest_url})",
                       file=sys.stderr)
                 manifest = {"title": node.get("name"), "photos": []}
-            cache_version = manifest_cache_version(manifest_headers)
+            cache_version = manifest_cache_version(manifest_headers, manifest)
             photos = [prepare_photo(item, base_url, cache_version)
                       for item in manifest.get("photos", []) if isinstance(item, dict)]
             photos.sort(

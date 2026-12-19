@@ -3,7 +3,7 @@
 - This repository is a reusable Hugo gallery engine and theme. Gallery pages are generated at build time from the public Lightroom S3 Publisher `collections.json` catalog passed as `SITE_IMG_COLLECTIONS_URL` or `--catalog-url`.
 - `scripts/build.py` must stage generated gallery content and downloaded manifests in a temporary directory. Do not commit generated gallery pages, downloaded manifests, or photographs.
 - Photos stay on the configured public object storage. The build uses manifest rendition URLs and must never require storage credentials.
-- Version generated photo URLs with the gallery manifest's HTTP `Last-Modified`/`ETag` using the `d` query parameter; cache rules must include query strings for this invalidation to work.
+- Fetch the catalog/manifests with revalidation, and version generated photo URLs with each manifest's HTTP validators and content fingerprint in a `d` query parameter; cache rules must include query strings for this invalidation to work.
 - Preserve object key prefixes and case exactly as supplied by manifests; the public image base is an origin, and generated lowercase `/photos/...` website routes are separate from object keys.
 - Article source belongs in `content/articles/` as Markdown. Preserve the existing SmugMug paths for articles only; gallery paths are generated as readable lowercase routes.
 - The homepage copy is hand-curated through `data/home.yaml`. Its photo slideshow and four recent gallery cards intentionally follow the catalog at build time; rank photos and galleries by capture date first, then photo update/upload date only when capture date is missing, newest first. Include up to 30 slideshow photos. The slideshow loops back to its first photo; previous/next controls navigate without pausing its timer.
