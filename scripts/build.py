@@ -16,6 +16,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -59,14 +60,14 @@ def photo_display_datetime(photo: dict) -> datetime | None:
     return photo_capture_datetime(photo) or photo_update_datetime(photo)
 
 
-def get_json(url: str, *, missing_ok: bool = False) -> dict | None:
+def get_json(url: str, *, missing_ok: bool = False) -> tuple[dict | None, dict[str, str]]:
     request = urllib.request.Request(url, headers={"User-Agent": "static-site-builder/1.0"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
-            return json.load(response)
+            return json.load(response), dict(response.headers.items())
     except urllib.error.HTTPError as error:
         if missing_ok and error.code == 404:
-            return None
+            return None, {}
         raise RuntimeError(f"Could not read JSON from {url}: {error}") from error
     except (urllib.error.URLError, json.JSONDecodeError) as error:
         raise RuntimeError(f"Could not read JSON from {url}: {error}") from error
@@ -116,7 +117,38 @@ def absolute_object_url(value: str | None, key: str | None, base_url: str) -> st
     return None
 
 
-def prepare_photo(photo: dict, base_url: str) -> dict:
+def manifest_cache_version(headers: dict[str, str]) -> str | None:
+    """Use manifest validators to give its photo URLs a stable cache version."""
+    last_modified = next((value for key, value in headers.items() if key.lower() == "last-modified"), "")
+    etag = next((value for key, value in headers.items() if key.lower() == "etag"), "")
+    if not last_modified and not etag:
+        return None
+
+    version_parts = []
+    if last_modified:
+        try:
+            modified_at = parsedate_to_datetime(last_modified)
+            version_parts.append(str(int(modified_at.timestamp())))
+        except (TypeError, ValueError, OverflowError):
+            version_parts.append(hashlib.sha1(last_modified.encode("utf-8")).hexdigest()[:10])
+    if etag:
+        version_parts.append(hashlib.sha1(etag.encode("utf-8")).hexdigest()[:8])
+    return "-".join(version_parts)
+
+
+def add_cache_version(url: str | None, version: str | None) -> str | None:
+    if not url or not version:
+        return url
+    parts = urllib.parse.urlsplit(url)
+    query = [(key, value) for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+             if key != "d"]
+    query.append(("d", version))
+    return urllib.parse.urlunsplit((
+        parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), parts.fragment
+    ))
+
+
+def prepare_photo(photo: dict, base_url: str, cache_version: str | None = None) -> dict:
     variants = []
     for variant in photo.get("variants") or []:
         url = absolute_object_url(variant.get("url"), variant.get("key"), base_url)
@@ -153,6 +185,9 @@ def prepare_photo(photo: dict, base_url: str) -> dict:
     download_name = source_name
     if "." in source_name:
         source_name = source_name.rsplit(".", 1)[0]
+    variant_urls = [add_cache_version(variant["url"], cache_version) for variant in variants]
+    for variant, versioned_url in zip(variants, variant_urls):
+        variant["url"] = versioned_url
     return {
         "id": str(photo.get("id") or photo.get("key") or ""),
         "title": photo.get("title") or source_name,
@@ -170,17 +205,17 @@ def prepare_photo(photo: dict, base_url: str) -> dict:
         "iso": photo.get("iso") or photo.get("isoSpeedRating") or "",
         "keywords": photo.get("keywords") or [],
         "mediaType": photo.get("mediaType") or "image",
-        "thumbnail": (thumbnail or {}).get("url") or absolute_object_url(
+        "thumbnail": add_cache_version((thumbnail or {}).get("url") or absolute_object_url(
             photo.get("thumbnailUrl"), photo.get("thumbnailKey") or photo.get("key"), base_url
-        ),
+        ), cache_version),
         "thumbnailWidth": (thumbnail or {}).get("width") or photo.get("width"),
-        "image": display_image.get("url")
-            or absolute_object_url(photo.get("url"), photo.get("key"), base_url),
+        "image": add_cache_version(display_image.get("url")
+            or absolute_object_url(photo.get("url"), photo.get("key"), base_url), cache_version),
         "imageWidth": display_image.get("width") or photo.get("width"),
-        "original": original_url,
-        "download": original_url or highest_variant.get("url") or absolute_object_url(
+        "original": add_cache_version(original_url, cache_version),
+        "download": add_cache_version(original_url or highest_variant.get("url") or absolute_object_url(
             photo.get("url"), photo.get("key"), base_url
-        ),
+        ), cache_version),
         "width": photo.get("width") or (original or {}).get("width"),
         "height": photo.get("height") or (original or {}).get("height"),
         "variants": variants,
@@ -202,7 +237,7 @@ def yaml_front_matter(values: dict) -> str:
 
 
 def download_catalog(url: str, generated_content: Path, generated_data: Path, base_url: str) -> int:
-    index = get_json(url)
+    index, _ = get_json(url)
     if not isinstance(index.get("collections"), list):
         raise RuntimeError("The catalog must contain a 'collections' array")
     collections_dir = generated_data / "generated" / "collections"
@@ -287,12 +322,14 @@ def download_catalog(url: str, generated_content: Path, generated_data: Path, ba
                 urllib.parse.quote(str(node.get("manifestKey") or "").lstrip("/"), safe="/"),
             )
             manifest_url = encode_url_path(manifest_url)
-            manifest = get_json(manifest_url, missing_ok=True)
+            manifest, manifest_headers = get_json(manifest_url, missing_ok=True)
             if manifest is None:
                 print(f"Warning: no manifest for empty gallery '{node.get('name') or route}' ({manifest_url})",
                       file=sys.stderr)
                 manifest = {"title": node.get("name"), "photos": []}
-            photos = [prepare_photo(item, base_url) for item in manifest.get("photos", []) if isinstance(item, dict)]
+            cache_version = manifest_cache_version(manifest_headers)
+            photos = [prepare_photo(item, base_url, cache_version)
+                      for item in manifest.get("photos", []) if isinstance(item, dict)]
             photos.sort(
                 key=lambda photo: photo_display_datetime(photo) or datetime.min.replace(tzinfo=timezone.utc),
                 reverse=True,

@@ -14,3 +14,5 @@
 </button>
 {{ $backToTopScript := resources.Get "js/back-to-top.js" | minify | fingerprint }}
 <script src="{{ $backToTopScript.RelPermalink }}" defer></script>
+{{ $videoLightboxScript := resources.Get "js/video-lightbox.js" | minify | fingerprint }}
+<script src="{{ $videoLightboxScript.RelPermalink }}" defer></script>
