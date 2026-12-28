@@ -1,5 +1,6 @@
 {{- $sets := index hugo.Data.articleImages .Page.Params.imageSet -}}
 {{- $images := index $sets (.Get "group") -}}
+{{- $single := eq (.Get "layout") "single" -}}
 {{- with $images -}}
   {{- $wide := false -}}
   {{- range . -}}
@@ -7,7 +8,7 @@
       {{- $wide = true -}}
     {{- end -}}
   {{- end -}}
-<div class="article-photo-grid{{ if $wide }} article-photo-grid--wide{{ end }}" aria-label="{{ $.Get "label" | default "Photographs from this test" }}">
+<div class="article-photo-grid{{ if $wide }} article-photo-grid--wide{{ end }}{{ if $single }} article-photo-grid--single{{ end }}" aria-label="{{ $.Get "label" | default "Photographs from this test" }}">
   {{- range $item := . -}}
     {{- $image := $.Page.Resources.Get $item.file -}}
     {{- with $image -}}

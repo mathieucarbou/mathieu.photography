@@ -13,19 +13,19 @@ Astrophotography setups are easier to plan when you can see how the camera and o
 
 [Astro Workbench](https://astro-workbench.mathieu.photography/) is a free, mobile-friendly web app I built to answer those questions for solar, lunar, planetary and deep-sky imaging.
 
-{{< article-images group="overview" >}}
+{{< article-images group="overview" layout="single" >}}
 
 ## Check the setup and the framing
 
 The optical simulator combines an imaging configuration with a target. It calculates image scale, field of view and focal ratio, evaluates sampling against seeing and the Nyquist criterion, and previews target framing and tracking margins. A change to the setup updates the results, making it easier to compare possible configurations while planning.
 
-{{< article-images group="optical-simulator" >}}
+{{< article-images group="optical-simulator" layout="single" >}}
 
 ## Use your own equipment list
 
 The equipment catalog keeps searchable optical and camera specifications in one place. You can customize it with your own equipment, then reuse those entries when building or comparing imaging setups.
 
-{{< article-images group="equipment-catalog" >}}
+{{< article-images group="equipment-catalog" layout="single" >}}
 
 ## Save and compare combinations
 
@@ -33,9 +33,9 @@ Once a setup looks promising, save it with its sampling and framing assessment. 
 
 The compatibility matrix offers another way to compare cameras and optical combinations for solar imaging, so you can scan the choices together instead of opening each configuration separately.
 
-{{< article-images group="saved-combinations" >}}
+{{< article-images group="saved-combinations" layout="single" >}}
 
-{{< article-images group="compatibility-matrix" >}}
+{{< article-images group="compatibility-matrix" layout="single" >}}
 
 ## Try Astro Workbench
 

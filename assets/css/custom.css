@@ -231,6 +231,7 @@ body > main * {
 }
 
 .article-photo-grid.article-photo-grid--wide { grid-template-columns: minmax(0, 1fr); }
+.article-photo-grid.article-photo-grid--single { grid-template-columns: minmax(0, 1fr); }
 .footer-social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 2rem; padding: 0 1.5rem; }
 .footer-social-links > .social-icons { display: contents; }
 .footer-social-links > a { display: inline-flex; align-items: center; justify-content: center; color: inherit; }
