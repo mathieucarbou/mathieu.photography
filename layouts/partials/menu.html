@@ -10,9 +10,11 @@
       {{ $menuURL := .URL }}
       {{ if eq .Name "Articles" }}{{ $menuURL = partial "site-path.html" "/Articles/" }}{{ end }}
       {{ $menuPath := strings.TrimSuffix "/" $menuURL }}
-      <li><a href="{{ $menuURL }}"{{ if eq .Name "About" }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if or (eq $currentPath $menuPath) (and (eq .Name "Articles") (strings.HasPrefix $currentPath "/Articles/")) }} aria-current="page"{{ end }}>
+      <li><a href="{{ $menuURL }}"{{ if in (slice "About" "Astro Workbench") .Name }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if or (eq $currentPath $menuPath) (and (eq .Name "Articles") (strings.HasPrefix $currentPath "/Articles/")) }} aria-current="page"{{ end }}>
         {{ if eq .Name "About" }}
           <svg class="site-menu-item-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3"/><path d="M3.5 17c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8z"/></svg>
+        {{ else if eq .Name "Astro Workbench" }}
+          <svg class="site-menu-item-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.5 3.5h6v6"/><path d="m16.5 3.5-8 8"/><path d="M14 11.5v4H4.5V6h4"/></svg>
         {{ else }}
           <svg class="site-menu-item-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.8h8l4 4V17H4z"/><path d="M12 2.8v4h4M7 10h6M7 13h6"/></svg>
         {{ end }}

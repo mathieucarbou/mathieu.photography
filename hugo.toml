@@ -38,6 +38,11 @@ disableKinds = ["taxonomy"]
   url = "/Articles/"
   weight = 2
 
+[[menus.main]]
+  name = "Astro Workbench"
+  url = "https://astro-workbench.mathieu.photography/"
+  weight = 3
+
 [module]
   [[module.imports]]
     path = "github.com/nicokaiser/hugo-theme-gallery/v4"

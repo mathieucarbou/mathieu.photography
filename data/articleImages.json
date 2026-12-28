@@ -909,6 +909,48 @@
       }
     ]
   },
+  "astro-workbench": {
+    "overview": [
+      {
+        "file": "images/overview.webp",
+        "caption": "Astro Workbench overview with imaging tools and solar, lunar, planetary and deep-sky projects.",
+        "width": 2000,
+        "height": 849
+      }
+    ],
+    "optical-simulator": [
+      {
+        "file": "images/optical-simulator.webp",
+        "caption": "Optical simulator showing a solar H-alpha setup, image scale, framing and sampling results.",
+        "width": 2000,
+        "height": 1657
+      }
+    ],
+    "equipment-catalog": [
+      {
+        "file": "images/equipment-catalog.webp",
+        "caption": "Searchable equipment catalog with camera specifications.",
+        "width": 2000,
+        "height": 1654
+      }
+    ],
+    "saved-combinations": [
+      {
+        "file": "images/saved-combinations.webp",
+        "caption": "Saved optical setups with sampling and target framing assessments.",
+        "width": 1500,
+        "height": 861
+      }
+    ],
+    "compatibility-matrix": [
+      {
+        "file": "images/compatibility-matrix.webp",
+        "caption": "Compatibility matrix comparing cameras and optical combinations for solar imaging.",
+        "width": 2000,
+        "height": 1531
+      }
+    ]
+  },
   "nikon-d750-and-internal-shutter-monitoring-ir-led": {
     "gallery-5": [
       {
